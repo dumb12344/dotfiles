@@ -155,7 +155,7 @@ void installPackages() {
             xdg-desktop-portal-gnome xwayland-satellite kitty cliphist cava xdg-desktop-portal \
             brightnessctl xdg-utils vulkan-radeon vulkan-intel vulkan-headers vulkan-tools ly neovim \
             ttf-cascadia-code-nerd qt6ct qt5ct nwg-look adw-gtk-theme grim slurp satty noctalia \
-            flameshot --needed"
+            flameshot vlc krita kate --needed"
     );
     if (json_object_get_boolean(json_object_object_get(settings, "ly"))) {
         info("Enabling ly");
@@ -225,6 +225,8 @@ void applyConfigs() {
     // execute(concat3("sed -ie 's/username/", getenv("USER"), "/' ~/.config/noctalia/settings.json"));
     execute(concat3("sed -ie 's/username/", getenv("USER"), "/' ~/.config/noctalia/settings.toml"));
     execute(concat3("sed -ie 's/username/", getenv("USER"), "/' ~/.config/flameshot/flameshot.ini"));
+    execute(concat3("sed -ie 's/username/", getenv("USER"), "/' ~/.config/qt6ct/qt6ct.conf"));
+    execute(concat3("sed -ie 's/username/", getenv("USER"), "/' ~/.config/qt5ct/qt5ct.conf"));
     info("Applying display scaling");
     int e = execute("niri msg outputs > /dev/null");
     if (e != 0) {
@@ -242,8 +244,6 @@ void applyConfigs() {
         info("Disabling number lock");
         execute("sed -i \"s/numlock//\" ~/.config/niri/config.kdl");
     }
-    info("Settings file explorer");
-    execute("xdg-mime default org.kde.dolphin.desktop inode/directory");
 }
 
 void detectProblems() {

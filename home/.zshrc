@@ -6,5 +6,7 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 export MANPAGER='nvim +Man!'
 alias ls='ls --color=always'
 alias scc='sudo rm -r /var/cache/pacman/pkg/download-*'
+alias up='yay --noconfirm'
+alias i='ip route get 1.1.1.1 | grep -oP "src \K[^ ]+"'
 
 pokeget random --hide-name
