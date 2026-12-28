@@ -201,6 +201,8 @@ void installAurPackages() {
 void applyConfigs() {
     info("Applying configs");
     configure();
+    info("Closing flameshot");
+    execute("pkill flameshot");
     info("Copying user configs");
     execute("cp -rf home/. ~");
     execute(concat3("sed -ie \"s/browserchoice/", json_object_get_string(json_object_object_get(settings, "browserBinary")), "/g\" ~/.config/niri/config.kdl"));
@@ -242,6 +244,8 @@ void applyConfigs() {
         execute("DISP=$(niri msg -j outputs | jq -r \"keys[0]\"); sed -i \"s/eDP-1/$DISP/g\" ~/.config/niri/config.kdl");
         // execute("DISP=$(niri msg -j outputs | jq -r \"keys[0]\"); sed -i \"s/eDP-1/$DISP/g\" ~/.config/noctalia/settings.json");
         execute("DISP=$(niri msg -j outputs | jq -r \"keys[0]\"); sed -i \"s/eDP-1/$DISP/g\" ~/.config/noctalia/settings.toml");
+        info("Re-opening flameshot");
+        execute("nohup flameshot >/dev/null 2>&1 &");
     }
     if (!json_object_get_boolean(json_object_object_get(settings, "numlock"))) {
         info("Disabling number lock");
