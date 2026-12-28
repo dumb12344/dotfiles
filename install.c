@@ -228,7 +228,7 @@ void applyConfigs() {
     execute(concat3("sed -ie 's/username/", getenv("USER"), "/' ~/.config/qt6ct/qt6ct.conf"));
     execute(concat3("sed -ie 's/username/", getenv("USER"), "/' ~/.config/qt5ct/qt5ct.conf"));
     info("Applying display scaling");
-    int e = execute("niri msg outputs > /dev/null");
+    int e = execute("niri msg outputs &> /dev/null");
     if (e != 0) {
         bad("Display not found");
         info("Remember to re-run config application in niri to apply display scaling.");
