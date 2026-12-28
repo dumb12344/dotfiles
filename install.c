@@ -201,12 +201,11 @@ void installAurPackages() {
 void applyConfigs() {
     info("Applying configs");
     configure();
-    info("Creating screenshots folder");
-    mkdir(concat2(getenv("HOME"), "Pictures/Screenshots"), 0777);
     info("Copying user configs");
     execute("cp -rf home/. ~");
     execute(concat3("sed -ie \"s/browserchoice/", json_object_get_string(json_object_object_get(settings, "browserBinary")), "/g\" ~/.config/niri/config.kdl"));
     execute("mkdir -p ~/Pictures/Wallpapers");
+    execute("mkdir -p ~/Pictures/Screenshots");
     if (json_object_get_boolean(json_object_object_get(settings, "darkMode"))) {
         execute("cp -rf wallpapers/darkmodewallpapers/* ~/Pictures/Wallpapers");
     }
