@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <json-c/json.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
 #define CTRLD 	4
@@ -199,6 +201,8 @@ void installAurPackages() {
 void applyConfigs() {
     info("Applying configs");
     configure();
+    info("Creating screenshots folder");
+    mkdir(concat2(getenv("HOME"), "Pictures/Screenshots"), 0777);
     info("Copying user configs");
     execute("cp -rf home/. ~");
     execute(concat3("sed -ie \"s/browserchoice/", json_object_get_string(json_object_object_get(settings, "browserBinary")), "/g\" ~/.config/niri/config.kdl"));
@@ -231,7 +235,7 @@ void applyConfigs() {
     int e = execute("niri msg outputs &> /dev/null");
     if (e != 0) {
         bad("Display not found");
-        info("Remember to re-run config application in niri to apply display scaling.");
+        good("Remember to re-run config application in niri to apply display scaling.");
     }
     else {
         good("Display found");
