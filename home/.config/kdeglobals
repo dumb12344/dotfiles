@@ -10,7 +10,7 @@ XftSubPixel=none
 fixed=CaskaydiaCove Nerd Font Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
 [Icons]
-Theme=YAMIS
+Theme=breeze-dark
 
 [KDE]
 AnimationDurationFactor=0.35355339059327373
