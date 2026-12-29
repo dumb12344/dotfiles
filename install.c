@@ -157,7 +157,8 @@ void installPackages() {
             xdg-desktop-portal-gnome xwayland-satellite kitty cliphist cava xdg-desktop-portal \
             brightnessctl xdg-utils vulkan-radeon vulkan-intel vulkan-headers vulkan-tools ly neovim \
             ttf-cascadia-code-nerd qt6ct qt5ct nwg-look adw-gtk-theme grim slurp satty noctalia \
-            flameshot vlc krita kate dolphin noto-fonts --needed --noconfirm"
+            flameshot vlc krita kate dolphin noto-fonts qt6-imageformats qt5-imageformats ffmpegthumbs \
+            kde-cli-tools --needed --noconfirm"
     );
     if (json_object_get_boolean(json_object_object_get(settings, "ly"))) {
         info("Enabling ly");
