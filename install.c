@@ -255,6 +255,10 @@ void applyConfigs() {
     execute("gsettings set org.gnome.desktop.interface font-name 'Noto Sans  10'");
     execute("gsettings set org.gnome.desktop.interface monospace-font-name 'CaskaydiaCove Nerd Font Mono  10'");
     execute("gsettings set org.gnome.desktop.interface document-font-name 'Noto Sans  10'");
+    info("Setting cursor");
+    execute("gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'");
+    execute("gsettings set org.gnome.desktop.interface cursor-size 24");
+
 }
 
 void detectProblems() {
