@@ -157,7 +157,7 @@ void installPackages() {
             xdg-desktop-portal-gnome xwayland-satellite kitty cliphist cava xdg-desktop-portal \
             brightnessctl xdg-utils vulkan-radeon vulkan-intel vulkan-headers vulkan-tools ly neovim \
             ttf-cascadia-code-nerd qt6ct qt5ct nwg-look adw-gtk-theme grim slurp satty noctalia \
-            flameshot vlc krita kate dolphin --needed"
+            flameshot vlc krita kate dolphin --needed --noconfirm"
     );
     if (json_object_get_boolean(json_object_object_get(settings, "ly"))) {
         info("Enabling ly");
@@ -195,7 +195,7 @@ void installYay() {
 void installAurPackages() {
     info("Installing AUR packages");
     configure();
-    execute(concat2("yay -Syu --needed zsh-theme-powerlevel10k pokeget ", json_object_get_string(json_object_object_get(settings, "browser"))));
+    execute(concat2("yay -Syu --needed --noconfirm zsh-theme-powerlevel10k pokeget ", json_object_get_string(json_object_object_get(settings, "browser"))));
 }
 
 void applyConfigs() {
