@@ -251,6 +251,10 @@ void applyConfigs() {
         info("Disabling number lock");
         execute("sed -i \"s/numlock//\" ~/.config/niri/config.kdl");
     }
+    info("Setting fonts");
+    execute("gsettings set org.gnome.desktop.interface font-name 'Noto Sans  10'");
+    execute("gsettings set org.gnome.desktop.interface monospace-font-name 'CaskaydiaCove Nerd Font Mono  10'");
+    execute("gsettings set org.gnome.desktop.interface document-font-name 'Noto Sans  10'");
 }
 
 void detectProblems() {
