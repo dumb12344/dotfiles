@@ -157,7 +157,7 @@ void installPackages() {
             xdg-desktop-portal-gnome xwayland-satellite kitty cliphist cava xdg-desktop-portal \
             brightnessctl xdg-utils vulkan-radeon vulkan-intel vulkan-headers vulkan-tools ly neovim \
             ttf-cascadia-code-nerd qt6ct qt5ct nwg-look adw-gtk-theme grim slurp satty noctalia \
-            flameshot vlc krita kate --needed"
+            flameshot vlc krita kate dolphin --needed"
     );
     if (json_object_get_boolean(json_object_object_get(settings, "ly"))) {
         info("Enabling ly");
